@@ -1,0 +1,8 @@
+{"id":"file.import","params":{"paths":["C:/Users/FATHUR/.gemini/antigravity/brain/7667d393-052e-4077-b876-19772f6b417f/scratch/optimum_olaf_phonk_glass/Optimum_OlafUI_V2_PhonkGlass_1080p60_VideoOnly.mp4","C:/Users/FATHUR/.gemini/antigravity/brain/7667d393-052e-4077-b876-19772f6b417f/scratch/optimum_olaf_phonk_glass/optimum_phonk_glass_48k.wav"]}}
+{"id":"file.newSequence","params":{"name":"Optimum_OlafUI_V2_PhonkGlass_1080p60","width":1920,"height":1080,"fps":60.0,"sampleRate":48000}}
+{"id":"project.select","params":{"items":[1]}}
+{"id":"playhead.start","params":{}}
+{"id":"clip.automateToSequence","params":{"items":[1],"method":"overwrite","overlapFrames":0,"videoTransition":false,"audioTransition":false,"ignoreAudio":true}}
+{"id":"project.select","params":{"items":[2]}}
+{"id":"playhead.start","params":{}}
+{"id":"clip.automateToSequence","params":{"items":[2],"method":"overwrite","overlapFrames":0,"videoTransition":false,"audioTransition":false}}

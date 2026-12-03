@@ -1,0 +1,14 @@
+# Shot-by-Shot Forensic Map — `5.mp4` (`persona-jrpg-anime-ui-collage-fx`)
+
+- **Specs**: `960×720` (`4:3`, adaptable to `1440×1080` or `1920×1080`), `24.0 fps`, `20.958s` (`503 frames`), `7 rea-video shots` (`2` symmetrical `10.48s` cycles × `4` micro-worlds), `129.2 BPM` `F major`, seamless infinite loop.
+- **Original Audio**: `HE-AACv2 44100 Hz stereo`, `20.991s` — preserve 100% bit-exact via `-c:a copy`.
+
+| Shot | Time (`s`) | Cycle / World | Visual Action, Palette & UI Elements |
+|---|---|---|---|
+| `#01` | `0.000–4.375` | Cycle 1 · World A | White flash -> 45° diamond halftone iris -> Persona cobalt gradient `#1482F0->#1000B6` left panel (`ITS / FULL / MOON / Again` retro pixel text) + right-aligned 2D Hero Bust (`Slot 1A`) -> horizontal blur slide onto warm paper `#D7D4D2` -> giant cyan/white `HOW CRAZY` -> `O` morphs into ticking **Dark Hour Roman Clock** (`#4CCFF8`) -> diagonal sky-blue wave wipe (`#68B6F4`/`#DDFEFD`). |
+| `#02` | `4.375–6.917` | Cycle 1 · World B | Sunlit backlit 3D Hero Close-Up (`Slot 1B1`, `4.75–5.25s`) -> floating white daisy petals + checkerboard mosaic + crimson `#C00002` duotone side-profile (`Slot 1B2`) + diagonal crimson racing stripe on golden gradient `#F8DE87->#D6B558` + tilted italic white `ONE / MIGHT / WONDER` -> center 4-quadrant crosshair expanding into glowing crimson `#D90004` circular iris portal. |
+| `#03` | `6.917–9.042` | Cycle 1 · World C | Crimson iris reveals stark B&W graphic-novel 3D crane-up walk (`Slot 1C`) with selective vivid crimson `#D80017` accent + bottom skewed **Persona JRPG Dialogue Box** (`#0E026E->#171020`, protruding `#1108C3` cobalt left wedge, bouncing `▾`) with crimson karaoke highlight on `If the path is In the / right Direction`. |
+| `#04` | `9.042–10.917` | Cycle 1 · World D | Dark Hour polarity flip (`#050507` obsidian + `#9E0B0F` blood-red sky/pillars), Hero (`Slot 1D`) turns front-facing with blue electric sparks + 2->4 glowing floating Tarot/Arcana cards during high-angle pullback -> white flash dissolve (`10.25–10.88s`). |
+| `#05` | `10.917–17.250` | Cycle 2 · Worlds A+B | Structural mirror of `#01` + `#02` (`Slots 2A, 2B1, 2B2`): 45° diamond iris -> cobalt panel (`But / Believe`) -> horizontal blur slide -> `BY LIFE` + Dark Hour clock -> sky-blue wave wipe -> sunlit 3D close-up -> golden daisy & crimson racing stripe (`WHEN IT / REMAINS / ON`) -> crosshair -> crimson circular iris portal. |
+| `#06` | `17.250–19.375` | Cycle 2 · World C | Monochrome + selective crimson 3D crane-up (`Slot 2C`) + skewed Persona JRPG Dialogue Box with karaoke highlight (`Sounds like it's / meant to be`). |
+| `#07` | `19.375–20.958` | Cycle 2 · World D | Dark Hour obsidian/crimson pullback (`Slot 2D`) with blue sparks & floating Tarot/Arcana cards -> smooth dissolve to pure `#FFFFFF` white (`20.50–20.96s`) looping seamlessly back to `0.000s`. |

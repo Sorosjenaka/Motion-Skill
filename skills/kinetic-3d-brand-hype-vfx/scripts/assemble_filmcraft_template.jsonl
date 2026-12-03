@@ -1,0 +1,8 @@
+{"id":"file.import","params":{"paths":["C:\\Users\\FATHUR\\.gemini\\antigravity\\brain\\1954b40c-e418-4f27-9f32-8ff40532e768\\scratch\\optimum_kinetic_3d_60fps\\Optimum_Kinetic3D_1080p60_VideoOnly.mp4","C:\\Users\\FATHUR\\.gemini\\antigravity\\brain\\1954b40c-e418-4f27-9f32-8ff40532e768\\scratch\\optimum_kinetic_3d_60fps\\optimum_kinetic_108bpm_master_48k.wav"]}}
+{"id":"file.newSequence","params":{"name":"Optimum_Kinetic3D_Hype_1080p60","width":1920,"height":1080,"fps":60}}
+{"id":"project.select","params":{"items":[1]}}
+{"id":"playhead.start"}
+{"id":"clip.automateToSequence","params":{"items":[1],"method":"overwrite","overlapFrames":0,"videoTransition":false,"audioTransition":false}}
+{"id":"project.select","params":{"items":[2]}}
+{"id":"playhead.start"}
+{"id":"clip.automateToSequence","params":{"items":[2],"method":"overwrite","overlapFrames":0,"videoTransition":false,"audioTransition":false}}

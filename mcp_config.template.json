@@ -1,0 +1,32 @@
+{
+  "_comment": "Replace {{USERPROFILE}} with your absolute home path (e.g. C:\\\\Users\\\\YOURNAME) and merge into %USERPROFILE%\\.gemini\\antigravity\\mcp_config.json",
+  "mcpServers": {
+    "effectcraft": {
+      "command": "{{USERPROFILE}}\\.storytold\\bin\\effectcraft\\effectcraft-cli.exe",
+      "args": ["mcp"]
+    },
+    "filmcraft": {
+      "command": "{{USERPROFILE}}\\.storytold\\bin\\filmcraft\\filmcraft-cli.exe",
+      "args": ["mcp"]
+    },
+    "open-design": {
+      "command": "node",
+      "args": [
+        "{{USERPROFILE}}\\.agent_repos\\open-design\\apps\\daemon\\bin\\od.mjs",
+        "mcp",
+        "--daemon-url",
+        "http://127.0.0.1:7456"
+      ]
+    },
+    "codebase-memory-mcp": {
+      "command": "{{USERPROFILE}}\\.codebase-memory-mcp\\codebase-memory-mcp.exe",
+      "args": [],
+      "env": {
+        "CBM_CACHE_DIR": "{{USERPROFILE}}\\.codebase-memory-mcp\\cache",
+        "CBM_MEM_BUDGET_MB": "512",
+        "CBM_WORKERS": "2"
+      },
+      "timeoutSeconds": 60
+    }
+  }
+}

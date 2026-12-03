@@ -1,0 +1,1336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <title>Optimum x Soros — Crimson Cosmos</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/moodreel_data.js"></script>
+    <script src="assets/cosmos_engine.js"></script>
+    <style>
+      @font-face {
+        font-family: "InterTight";
+        src: url("assets/fonts/inter-tight-latin-800-normal.woff2") format("woff2");
+        font-weight: 800;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "InterUI";
+        src: url("assets/fonts/inter-500-normal.woff2") format("woff2");
+        font-weight: 500;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "InterUI";
+        src: url("assets/fonts/inter-700-normal.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "JetBrainsMono";
+        src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+        font-weight: 500;
+        font-style: normal;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1080px;
+        height: 1080px;
+        overflow: hidden;
+        background: #050709;
+        font-family: "InterUI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1080px;
+        overflow: hidden;
+        background: #050709;
+      }
+
+      /* Camera wrapper driven smoothly by moodreel camera-data + beat pulse */
+      #camera-rig {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1080px;
+        transform-origin: 540px 540px;
+        will-change: transform;
+      }
+
+      /* Shared Layer Utilities */
+      .scene-layer {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1080px;
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .serif-italic {
+        font-family: "EB Garamond", Georgia, serif;
+        font-style: italic;
+        font-weight: 400;
+      }
+
+      .display-sans {
+        font-family: "InterTight", "InterUI", sans-serif;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+      }
+
+      .mono-meta {
+        font-family: "JetBrainsMono", monospace;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      /* Procedural 3D Cosmos & Tear Canvases */
+      #cosmos-canvas {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1080px;
+        z-index: 1;
+      }
+
+      #tear-canvas {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1080px;
+        z-index: 35;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      /* Global TextureCraft PBR Tactile Overlays */
+      #pbr-paper-grain {
+        position: absolute;
+        inset: -80px;
+        width: 1240px;
+        height: 1240px;
+        background-image: url("assets/textures/tex_paper_plane_Plane_baseColor.png");
+        background-size: 560px 560px;
+        mix-blend-mode: overlay;
+        opacity: 0.28;
+        z-index: 80;
+        pointer-events: none;
+      }
+
+      #pbr-worn-roughness {
+        position: absolute;
+        inset: -80px;
+        width: 1240px;
+        height: 1240px;
+        background-image: url("assets/textures/tex_sign_plane_Plane_roughness.png");
+        background-size: 760px 760px;
+        mix-blend-mode: overlay;
+        opacity: 0.14;
+        z-index: 81;
+        pointer-events: none;
+      }
+
+      #pbr-obsidian-sheen {
+        position: absolute;
+        inset: 0;
+        background-image: url("assets/textures/tex_obsidian_plane_Plane_roughness.png");
+        background-size: 1080px 1080px;
+        mix-blend-mode: screen;
+        opacity: 0;
+        z-index: 82;
+        pointer-events: none;
+      }
+
+      /* Subtle cinematic vignette & hairline editorial border */
+      #global-vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 50% 50%,
+          rgba(0, 0, 0, 0) 56%,
+          rgba(8, 4, 6, 0.46) 100%
+        );
+        z-index: 85;
+        pointer-events: none;
+      }
+
+      #global-fade {
+        position: absolute;
+        inset: 0;
+        background: #050709;
+        opacity: 0;
+        z-index: 95;
+        pointer-events: none;
+      }
+
+      /* ==================== ACT I-A: WINE CRIMSON PAPER COLLAGE ==================== */
+      #act1a {
+        z-index: 10;
+        background: #5b1722;
+      }
+
+      .crimson-grid-frame {
+        position: absolute;
+        inset: 44px;
+        border: 1.5px solid rgba(217, 179, 124, 0.34);
+      }
+
+      .charcoal-monolith {
+        position: absolute;
+        left: 96px;
+        top: 112px;
+        width: 318px;
+        height: 856px;
+        background: #1b191a;
+        box-shadow: 18px 22px 48px rgba(0, 0, 0, 0.42);
+      }
+
+      .coral-globe-stamp {
+        position: absolute;
+        right: 76px;
+        top: 76px;
+        width: 178px;
+        height: 178px;
+        opacity: 0.92;
+      }
+
+      .act1a-header-meta {
+        position: absolute;
+        left: 74px;
+        top: 66px;
+        color: #d9b37c;
+        font-size: 16px;
+      }
+
+      .act1a-lyric-block {
+        position: absolute;
+        left: 138px;
+        top: 230px;
+        width: 810px;
+        z-index: 5;
+      }
+
+      .act1a-line1 {
+        font-size: 74px;
+        line-height: 1.22;
+        color: #efe7d6;
+        text-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+      }
+
+      .act1a-line2 {
+        margin-top: 16px;
+        font-size: 98px;
+        line-height: 0.98;
+        color: #d9b37c;
+        text-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      }
+
+      .act1a-sub-badge {
+        display: inline-block;
+        margin-top: 24px;
+        padding: 9px 20px;
+        background: #1b191a;
+        border: 2px solid #c84245;
+        color: #efe7d6;
+        font-size: 17px;
+        letter-spacing: 0.18em;
+      }
+
+      #act1a-opt {
+        position: absolute;
+        left: 62px;
+        bottom: 52px;
+        height: 495px;
+        filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.45));
+        z-index: 6;
+      }
+
+      #act1a-soros {
+        position: absolute;
+        right: 62px;
+        bottom: 44px;
+        height: 540px;
+        filter: brightness(1.24) contrast(1.08) drop-shadow(0 0 20px rgba(244, 194, 155, 0.24))
+          drop-shadow(0 18px 26px rgba(0, 0, 0, 0.45));
+        z-index: 6;
+      }
+
+      /* Rift Slash Title across Shot 2 Tear */
+      #act1-rift-text {
+        z-index: 42;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .rift-scrim {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 36px 72px;
+        border-radius: 999px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(5, 7, 9, 0.84) 0%,
+          rgba(5, 7, 9, 0.56) 54%,
+          rgba(5, 7, 9, 0) 80%
+        );
+      }
+
+      .rift-italic {
+        font-size: 56px;
+        color: #efe7d6;
+        text-shadow: 0 6px 24px rgba(0, 0, 0, 0.95);
+      }
+
+      .rift-bold {
+        font-size: 90px;
+        line-height: 0.96;
+        color: #facc15;
+        text-shadow: 0 10px 32px rgba(0, 0, 0, 0.95);
+      }
+
+      /* ==================== ACT I-B: ZERO-G 3D COSMOS ==================== */
+      #act1b {
+        z-index: 15;
+      }
+
+      #act1b-opt {
+        position: absolute;
+        left: 48px;
+        top: 356px;
+        height: 430px;
+        filter: drop-shadow(0 20px 34px rgba(10, 22, 48, 0.72));
+      }
+
+      #act1b-soros {
+        position: absolute;
+        right: 42px;
+        top: 338px;
+        height: 455px;
+        filter: drop-shadow(0 20px 34px rgba(10, 22, 48, 0.72));
+      }
+
+      .act1b-lyric-wrap {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        top: 72px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .act1b-kicker {
+        font-size: 16px;
+        color: #93c5fd;
+        margin-bottom: 10px;
+        text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
+      }
+
+      .act1b-title {
+        font-size: 80px;
+        line-height: 0.98;
+        color: #efe7d6;
+        text-shadow: 0 10px 32px rgba(0, 0, 0, 0.92);
+      }
+
+      .act1b-sub {
+        font-size: 62px;
+        color: #d9b37c;
+        margin-top: 4px;
+        text-shadow: 0 10px 28px rgba(0, 0, 0, 0.95);
+      }
+
+      .cosmic-footer-telemetry {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        bottom: 46px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: rgba(239, 231, 214, 0.78);
+        font-size: 14px;
+        border-top: 1px solid rgba(217, 179, 124, 0.28);
+        padding-top: 14px;
+      }
+
+      /* ==================== ACT II: MOONLIT HORIZON & ORBITAL ESCALATION ==================== */
+      #act2 {
+        z-index: 16;
+      }
+
+      #act2-opt {
+        position: absolute;
+        left: 88px;
+        top: 262px;
+        height: 435px;
+        filter: drop-shadow(0 12px 26px rgba(4, 9, 20, 0.8))
+          drop-shadow(0 0 24px rgba(147, 197, 253, 0.42));
+      }
+
+      #act2-soros {
+        position: absolute;
+        right: 52px;
+        top: 196px;
+        height: 475px;
+        filter: drop-shadow(0 12px 26px rgba(4, 9, 20, 0.8))
+          drop-shadow(0 0 24px rgba(147, 197, 253, 0.42));
+      }
+
+      .act2-shot4-type {
+        position: absolute;
+        left: 68px;
+        right: 68px;
+        bottom: 118px;
+        text-align: center;
+      }
+
+      .act2-italic {
+        font-size: 62px;
+        color: #dbeafe;
+        text-shadow: 0 4px 24px rgba(4, 7, 14, 0.96), 0 0 16px rgba(4, 7, 14, 0.88);
+      }
+
+      .act2-bold {
+        font-size: 90px;
+        line-height: 0.96;
+        color: #d9b37c;
+        text-shadow: 0 8px 30px rgba(4, 7, 14, 0.96), 0 0 20px rgba(4, 7, 14, 0.88);
+      }
+
+      #act2-shot5-panel {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+      }
+
+      .act2-orbital-ring {
+        position: absolute;
+        width: 580px;
+        height: 580px;
+        border-radius: 50%;
+        border: 1.5px dashed rgba(217, 179, 124, 0.45);
+      }
+
+      #act2-peanut-emblem {
+        width: 150px;
+        margin-bottom: 24px;
+        filter: drop-shadow(0 0 22px rgba(217, 179, 124, 0.55));
+      }
+
+      /* ==================== ACT III: WINE CRIMSON EDITORIAL ZINE SPLIT ==================== */
+      #act3 {
+        z-index: 20;
+        background: #5b1722;
+      }
+
+      .act3-charcoal-col {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 490px;
+        height: 1080px;
+        background: #1b191a;
+        border-right: 2px solid rgba(217, 179, 124, 0.42);
+      }
+
+      .act3-topbar {
+        position: absolute;
+        left: 52px;
+        right: 52px;
+        top: 44px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #d9b37c;
+        font-size: 15px;
+        padding-bottom: 14px;
+        border-bottom: 1.5px solid rgba(217, 179, 124, 0.34);
+        z-index: 8;
+      }
+
+      /* Shot 6: Optimum Editorial Polaroid Card */
+      #act3-spread1 {
+        position: absolute;
+        inset: 0;
+      }
+
+      .zine-frame-opt {
+        position: absolute;
+        left: 62px;
+        top: 138px;
+        width: 416px;
+        height: 690px;
+        background: linear-gradient(160deg, #272224 0%, #141213 100%);
+        border: 2px solid rgba(239, 231, 214, 0.25);
+        box-shadow: 0 26px 50px rgba(0, 0, 0, 0.52);
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+      }
+
+      #act3-opt-img {
+        height: 565px;
+        margin-bottom: 12px;
+      }
+
+      .act3-right-copy {
+        position: absolute;
+        left: 526px;
+        right: 58px;
+        top: 174px;
+      }
+
+      .act3-poem-tag {
+        color: #d9b37c;
+        font-size: 16px;
+        margin-bottom: 20px;
+      }
+
+      .act3-s1-line1 {
+        font-size: 62px;
+        color: #efe7d6;
+        line-height: 1.06;
+      }
+
+      .act3-s1-line2 {
+        font-size: 68px;
+        color: #d9b37c;
+        line-height: 0.98;
+        margin-top: 8px;
+      }
+
+      .act3-s1-line3 {
+        font-size: 56px;
+        color: #efe7d6;
+        margin-top: 10px;
+      }
+
+      .act3-editorial-excerpt {
+        margin-top: 42px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(217, 179, 124, 0.42);
+        color: rgba(246, 236, 224, 0.94);
+        font-size: 21px;
+        line-height: 1.55;
+      }
+
+      .act3-metric-pills {
+        display: flex;
+        gap: 12px;
+        margin-top: 26px;
+        flex-wrap: wrap;
+      }
+
+      .metric-pill {
+        padding: 7px 14px;
+        background: rgba(27, 25, 26, 0.72);
+        border: 1px solid rgba(217, 179, 124, 0.45);
+        color: #efe7d6;
+        font-size: 13px;
+      }
+
+      /* Shot 7: Soros Tailored Crimson/Noir Editorial Spread */
+      #act3-spread2 {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+      }
+
+      .act3-s2-left-stack {
+        position: absolute;
+        left: 38px;
+        top: 205px;
+        width: 425px;
+        z-index: 6;
+      }
+
+      .act3-bar-word {
+        display: inline-block;
+        background: #1b191a;
+        color: #efe7d6;
+        padding: 10px 20px;
+        margin-bottom: 16px;
+        font-size: 62px;
+        line-height: 1.02;
+        letter-spacing: -0.025em;
+        border-left: 8px solid #c84245;
+        box-shadow: 10px 14px 28px rgba(0, 0, 0, 0.42);
+      }
+
+      .act3-bar-word.gold {
+        color: #d9b37c;
+        border-left-color: #d9b37c;
+      }
+
+      #act3-soros-img {
+        position: absolute;
+        right: 18px;
+        bottom: 46px;
+        height: 755px;
+        filter: drop-shadow(-14px 20px 34px rgba(0, 0, 0, 0.55));
+        z-index: 7;
+      }
+
+      .act3-wordmark-small {
+        position: absolute;
+        left: 58px;
+        bottom: 62px;
+        width: 220px;
+        opacity: 0.92;
+      }
+
+      /* ==================== ACT IV: CORAL POSTAGE STAMP & PARTY OVER EARTH ==================== */
+      #act4 {
+        z-index: 24;
+        background: #5b1722;
+      }
+
+      /* Shot 8: Perforated Coral Postage Stamp */
+      #act4-stamp-stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .postage-stamp-outer {
+        position: relative;
+        width: 560px;
+        height: 620px;
+        padding: 22px;
+        background:
+          radial-gradient(circle at 0 50%, #5b1722 7px, transparent 7.5px) 0 0 / 24px 24px repeat-y,
+          radial-gradient(circle at 100% 50%, #5b1722 7px, transparent 7.5px) 100% 0 / 24px 24px repeat-y,
+          radial-gradient(circle at 50% 0, #5b1722 7px, transparent 7.5px) 0 0 / 24px 24px repeat-x,
+          radial-gradient(circle at 50% 100%, #5b1722 7px, transparent 7.5px) 0 100% / 24px 24px repeat-x,
+          #efe7d6;
+        box-shadow: 0 28px 65px rgba(0, 0, 0, 0.52);
+      }
+
+      .postage-stamp-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background-color: #c84245;
+        background-image:
+          radial-gradient(rgba(91, 23, 34, 0.22) 1.5px, transparent 1.5px),
+          linear-gradient(155deg, #d1494c 0%, #99242b 100%);
+        background-size: 9px 9px, 100% 100%;
+        border: 3px solid #5b1722;
+        overflow: hidden;
+      }
+
+      .stamp-header-row {
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        top: 18px;
+        display: flex;
+        justify-content: space-between;
+        color: #efe7d6;
+        font-size: 16px;
+        font-weight: 700;
+        text-shadow: 0 2px 8px rgba(45, 8, 12, 0.65);
+        z-index: 6;
+      }
+
+      .stamp-globe-bg {
+        position: absolute;
+        left: 50%;
+        top: 52%;
+        transform: translate(-50%, -50%);
+        width: 390px;
+        height: 390px;
+        opacity: 0.24;
+        z-index: 2;
+      }
+
+      #act4-soros-stamp-img {
+        position: absolute;
+        left: 50%;
+        bottom: 12px;
+        transform: translateX(-50%);
+        height: 490px;
+        z-index: 4;
+        opacity: 1;
+        filter: brightness(1.06) contrast(1.08) drop-shadow(0 14px 24px rgba(45, 8, 12, 0.58));
+      }
+
+      .stamp-postmark {
+        position: absolute;
+        right: 16px;
+        top: 66px;
+        width: 138px;
+        height: 138px;
+        border: 2.5px solid rgba(27, 25, 26, 0.45);
+        border-radius: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: rgba(27, 25, 26, 0.68);
+        font-size: 11px;
+        transform: rotate(12deg);
+        z-index: 3;
+      }
+
+      .act4-stamp-caption {
+        margin-top: 38px;
+        text-align: center;
+      }
+
+      .act4-cap-top {
+        font-size: 52px;
+        color: #efe7d6;
+        text-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      }
+
+      .act4-cap-bot {
+        font-size: 74px;
+        color: #d9b37c;
+        line-height: 1.0;
+        text-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      }
+
+      .act4-brand-strip {
+        position: absolute;
+        bottom: 34px;
+        color: rgba(239, 231, 214, 0.75);
+        font-size: 14px;
+      }
+
+      /* Shot 9: "PARTY OVER EARTH" High-Energy Duotone Split */
+      #act4-party-stage {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        background: #5b1722;
+      }
+
+      .party-diagonal-wedge {
+        position: absolute;
+        left: -260px;
+        top: -240px;
+        width: 1700px;
+        height: 780px;
+        background: #1b191a;
+        transform: rotate(-14deg);
+        border-bottom: 5px solid #d9b37c;
+        box-shadow: 0 20px 55px rgba(0, 0, 0, 0.5);
+      }
+
+      .party-type-center {
+        position: absolute;
+        left: 60px;
+        right: 60px;
+        top: 86px;
+        text-align: center;
+        z-index: 4;
+      }
+
+      .party-line1 {
+        font-size: 82px;
+        line-height: 0.96;
+        color: #efe7d6;
+        text-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      }
+
+      .party-line2 {
+        font-size: 84px;
+        color: #d9b37c;
+        margin-top: 6px;
+      }
+
+      #act4-opt-party-img {
+        position: absolute;
+        left: 42px;
+        bottom: 44px;
+        height: 615px;
+        z-index: 6;
+        filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55));
+      }
+
+      #act4-soros-skate-img {
+        position: absolute;
+        right: 36px;
+        bottom: 44px;
+        height: 625px;
+        z-index: 7;
+        filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55));
+      }
+
+      /* ==================== ACT V: SOLAR ECLIPSE CLIMAX & FINALE ==================== */
+      #act5 {
+        z-index: 28;
+      }
+
+      #act5-eclipse-stage {
+        position: absolute;
+        inset: 0;
+      }
+
+      .act5-eclipse-title {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        top: 52px;
+        text-align: center;
+        z-index: 6;
+      }
+
+      .act5-e-line1 {
+        font-size: 62px;
+        color: #fef08a;
+        text-shadow: 0 0 28px rgba(250, 204, 21, 0.55);
+      }
+
+      .act5-e-line2 {
+        font-size: 86px;
+        line-height: 0.96;
+        color: #ffffff;
+        text-shadow: 0 10px 36px rgba(0, 0, 0, 0.85);
+      }
+
+      #act5-opt-finale-img {
+        position: absolute;
+        left: 56px;
+        bottom: 36px;
+        height: 620px;
+        z-index: 7;
+        filter: drop-shadow(0 0 26px rgba(250, 204, 21, 0.42));
+      }
+
+      #act5-soros-finale-img {
+        position: absolute;
+        right: 52px;
+        bottom: 36px;
+        height: 625px;
+        z-index: 7;
+        filter: drop-shadow(0 0 26px rgba(250, 204, 21, 0.42));
+      }
+
+      /* Shot 11: Final Crimson Veil Brand Lockup */
+      #act5-outro-stage {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 48%, #6d1c29 0%, #3d0f17 55%, #090608 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        z-index: 12;
+      }
+
+      .outro-ring {
+        position: absolute;
+        width: 640px;
+        height: 640px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(217, 179, 124, 0.34);
+      }
+
+      #outro-peanut {
+        width: 118px;
+        margin-bottom: 28px;
+        filter: drop-shadow(0 0 24px rgba(217, 179, 124, 0.5));
+      }
+
+      #outro-wordmark {
+        width: 580px;
+        filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.55));
+      }
+
+      .outro-tagline {
+        margin-top: 28px;
+        font-size: 38px;
+        color: #d9b37c;
+      }
+
+      .outro-url {
+        margin-top: 18px;
+        font-size: 16px;
+        color: rgba(239, 231, 214, 0.8);
+        padding: 8px 20px;
+        border: 1px solid rgba(217, 179, 124, 0.42);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="18.622"
+      data-width="1080"
+      data-height="1080"
+    >
+      <audio
+        id="master-bgm-audio"
+        data-start="0"
+        data-duration="18.622"
+        data-track-index="2"
+        data-volume="1"
+        src="assets/audio/master_48k.wav"
+      ></audio>
+
+      <div id="camera-rig">
+        <!-- Procedural 3D Shaded Earth, Moon, Starfield & Volumetric Solar Eclipse -->
+        <canvas id="cosmos-canvas" width="1080" height="1080"></canvas>
+
+        <!-- ACT I-A: Wine Crimson Paper Collage + 2D Editorial Stamp Silhouettes -->
+        <div id="act1a" class="scene-layer">
+          <div class="crimson-grid-frame"></div>
+          <div class="charcoal-monolith" id="act1a-monolith"></div>
+          <div class="act1a-header-meta mono-meta">ETHEREUM MAINNET // MIT RLNC</div>
+
+          <!-- Vintage Coral Globe SVG Stamp -->
+          <svg class="coral-globe-stamp" id="act1a-globe" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="84" stroke="#C84245" stroke-width="5" />
+            <ellipse cx="100" cy="100" rx="46" ry="84" stroke="#C84245" stroke-width="3.5" />
+            <ellipse cx="100" cy="100" rx="84" ry="34" stroke="#C84245" stroke-width="3.5" />
+            <line x1="16" y1="100" x2="184" y2="100" stroke="#C84245" stroke-width="3.5" />
+            <line x1="100" y1="16" x2="100" y2="184" stroke="#C84245" stroke-width="3.5" />
+          </svg>
+
+          <div class="act1a-lyric-block">
+            <div class="act1a-line1 serif-italic" id="act1a-l1">blockchains don't</div>
+            <div class="act1a-line2 display-sans" id="act1a-l2">WAIT ANYMORE</div>
+            <div class="act1a-sub-badge mono-meta" id="act1a-badge">MIT RLNC · MUMP2P LIVE · MAINNET</div>
+          </div>
+
+          <img id="act1a-opt" src="assets/cutouts/act1_opt_stamp.png" alt="Optimum Stamp" />
+          <img id="act1a-soros" src="assets/cutouts/act1_soros_stamp.png" alt="Soros Stamp" />
+        </div>
+
+        <!-- Shot 2: 45-deg Diagonal Paper Tear Overlay + Rift Typography -->
+        <canvas id="tear-canvas" width="1080" height="1080"></canvas>
+        <div id="act1-rift-text" class="scene-layer">
+          <div class="rift-scrim">
+            <div class="rift-italic serif-italic" id="rift-l1">shatter</div>
+            <div class="rift-bold display-sans" id="rift-l2">GOSSIPSUB</div>
+          </div>
+        </div>
+
+        <!-- ACT I-B: Deep Space 3D Earth/Moon Reveal + Full-Color 3D Cosmic Zero-G Duo -->
+        <div id="act1b" class="scene-layer">
+          <img id="act1b-opt" src="assets/cutouts/act1b_opt_float.png" alt="Optimum Float" />
+          <img id="act1b-soros" src="assets/cutouts/act1b_soros_drift.png" alt="Soros Drift" />
+          <div class="act1b-lyric-wrap">
+            <div class="act1b-kicker mono-meta">RANDOM LINEAR NETWORK CODING // 01</div>
+            <div class="act1b-title display-sans" id="act1b-t1">MUMP2P IS LIVE</div>
+            <div class="act1b-sub serif-italic" id="act1b-t2">on Ethereum Mainnet</div>
+          </div>
+          <div class="cosmic-footer-telemetry mono-meta">
+            <span>CODED LINEAR SHARDS</span>
+            <span>UNIVERSAL DATA ACCELERATION</span>
+          </div>
+        </div>
+
+        <!-- ACT II: Moonlit Horizon + Cyan-Silver Silhouette Leap/Dash + Peanut Orbital Glyph -->
+        <div id="act2" class="scene-layer">
+          <img id="act2-opt" src="assets/cutouts/act2_opt_leap.png" alt="Optimum Leap" />
+          <img id="act2-soros" src="assets/cutouts/act2_soros_dash.png" alt="Soros Dash" />
+          <div class="act2-shot4-type" id="act2-s4-type">
+            <div class="act2-italic serif-italic" id="act2-l1">blocks delivered</div>
+            <div class="act2-bold display-sans" id="act2-l2">2–4× FASTER</div>
+          </div>
+
+          <div id="act2-shot5-panel">
+            <div class="act2-orbital-ring" id="act2-ring"></div>
+            <img
+              id="act2-peanut-emblem"
+              src="assets/cutouts/optimum_peanut_gold.png?slot=act2"
+              alt="Optimum Loop"
+            />
+            <div class="act2-italic serif-italic" id="act2-s5-l1">7.88× lower variance</div>
+            <div class="act2-bold display-sans" id="act2-s5-l2">90%+ FIRST-SEEN</div>
+          </div>
+        </div>
+
+        <!-- ACT III: Wine Crimson Editorial Magazine Split + Silver-Gelatin Zine Stickers -->
+        <div id="act3" class="scene-layer">
+          <div class="act3-charcoal-col" id="act3-col"></div>
+          <div class="act3-topbar mono-meta">
+            <span>MAINNET REPORT // @GET_OPTIMUM</span>
+            <span>HUB.GETOPTIMUM.XYZ · LIVE</span>
+          </div>
+
+          <div id="act3-spread1">
+            <div class="zine-frame-opt" id="act3-frame-opt">
+              <img
+                id="act3-opt-img"
+                src="assets/cutouts/act3_opt_editorial.png"
+                alt="Optimum Editorial"
+              />
+            </div>
+            <div class="act3-right-copy">
+              <div class="act3-poem-tag mono-meta">CHAPTER III // INSTITUTIONAL SCALE</div>
+              <div class="act3-s1-line1 serif-italic" id="act3-s1-1">mandated across</div>
+              <div class="act3-s1-line2 display-sans" id="act3-s1-2">ETHER.FI FLEET</div>
+              <div class="act3-s1-line3 serif-italic" id="act3-s1-3">&amp; top validators</div>
+              <div class="act3-editorial-excerpt serif-italic" id="act3-excerpt">
+                “Blockdaemon, Everstake, P2P.org, Stakefish &amp; Bitcoin Suisse — zero consensus changes, higher staking APY.”
+              </div>
+              <div class="act3-metric-pills mono-meta">
+                <span class="metric-pill">ETHER.FI · 12 OPS</span>
+                <span class="metric-pill">BLOCKDAEMON</span>
+                <span class="metric-pill">STAKEFISH</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="act3-spread2">
+            <div class="act3-s2-left-stack">
+              <div><span class="act3-bar-word display-sans" id="act3-b1">$3.7B+</span></div>
+              <div><span class="act3-bar-word gold serif-italic" id="act3-b2">total value</span></div>
+              <div><span class="act3-bar-word display-sans" id="act3-b3">BOOSTED</span></div>
+            </div>
+            <img
+              id="act3-wordmark-small"
+              class="act3-wordmark-small"
+              src="assets/cutouts/optimum_wordmark_ivory.png?slot=act3"
+              alt="Optimum Wordmark"
+            />
+            <img
+              id="act3-soros-img"
+              src="assets/cutouts/act3_soros_editorial.png"
+              alt="Soros Editorial Noir"
+            />
+          </div>
+        </div>
+
+        <!-- ACT IV: Perforated Coral Postage Stamp & Party Over Earth Risograph Duotone -->
+        <div id="act4" class="scene-layer">
+          <div id="act4-stamp-stage">
+            <div class="postage-stamp-outer" id="act4-stamp-card">
+              <div class="postage-stamp-inner">
+                <div class="stamp-header-row mono-meta">
+                  <span>RLNC SHARD // 181ms</span>
+                  <span>MAINNET '26</span>
+                </div>
+                <svg class="stamp-globe-bg" viewBox="0 0 200 200" fill="none">
+                  <circle cx="100" cy="100" r="86" stroke="#EFE7D6" stroke-width="3" />
+                  <ellipse cx="100" cy="100" rx="45" ry="86" stroke="#EFE7D6" stroke-width="2.5" />
+                  <ellipse cx="100" cy="100" rx="86" ry="38" stroke="#EFE7D6" stroke-width="2.5" />
+                  <line x1="14" y1="100" x2="186" y2="100" stroke="#EFE7D6" stroke-width="2.5" />
+                </svg>
+                <div class="stamp-postmark mono-meta">
+                  <span>OPTIMUM</span>
+                  <span>MUMP2P</span>
+                  <span>ETH L1</span>
+                </div>
+                <img
+                  id="act4-soros-stamp-img"
+                  src="assets/cutouts/act4_soros_stamp.png"
+                  alt="Soros Stamp"
+                />
+              </div>
+            </div>
+            <div class="act4-stamp-caption">
+              <div class="act4-cap-top serif-italic" id="act4-cap1">recode on the fly</div>
+              <div class="act4-cap-bot display-sans" id="act4-cap2">ZERO REDUNDANCY</div>
+            </div>
+            <div class="act4-brand-strip mono-meta">@GET_OPTIMUM · DOCS.GETOPTIMUM.XYZ</div>
+          </div>
+
+          <div id="act4-party-stage">
+            <div class="party-diagonal-wedge" id="act4-wedge"></div>
+            <div class="party-type-center">
+              <div class="party-line1 display-sans" id="act4-p1">MORE MEV. MORE APY.</div>
+              <div class="party-line2 serif-italic" id="act4-p2">zero missed proposals</div>
+            </div>
+            <img
+              id="act4-opt-party-img"
+              src="assets/cutouts/act4_opt_katana.png"
+              alt="Optimum Shades Party"
+            />
+            <img
+              id="act4-soros-skate-img"
+              src="assets/cutouts/act4_soros_skate.png"
+              alt="Soros Skateboard"
+            />
+          </div>
+        </div>
+
+        <!-- ACT V: Volumetric Solar Eclipse Backlit Duo + Final Crimson Brand Lockup -->
+        <div id="act5" class="scene-layer">
+          <div id="act5-eclipse-stage">
+            <div class="act5-eclipse-title">
+              <div class="act5-e-line1 serif-italic" id="act5-e1">next horizon</div>
+              <div class="act5-e-line2 display-sans" id="act5-e2">DECENTRALIZED RAM</div>
+            </div>
+            <img
+              id="act5-opt-finale-img"
+              src="assets/cutouts/act5_opt_finale.png"
+              alt="Optimum Eclipse Finale"
+            />
+            <img
+              id="act5-soros-finale-img"
+              src="assets/cutouts/act5_soros_finale.png"
+              alt="Soros Eclipse Finale"
+            />
+          </div>
+
+          <div id="act5-outro-stage">
+            <div class="outro-ring" id="outro-ring"></div>
+            <img
+              id="outro-peanut"
+              src="assets/cutouts/optimum_peanut_gold.png"
+              alt="Optimum Emblem"
+            />
+            <img
+              id="outro-wordmark"
+              src="assets/cutouts/optimum_wordmark_ivory.png"
+              alt="Optimum Official Wordmark"
+            />
+            <div class="outro-tagline serif-italic" id="outro-tag">The Memory Layer for Web3</div>
+            <div class="outro-url mono-meta" id="outro-url">GETOPTIMUM.XYZ // @GET_OPTIMUM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TextureCraft PBR Tactile Overlays + Global Vignette + Final Fade -->
+      <div id="pbr-paper-grain"></div>
+      <div id="pbr-worn-roughness"></div>
+      <div id="pbr-obsidian-sheen"></div>
+      <div id="global-vignette"></div>
+      <div id="global-fade"></div>
+    </div>
+
+    <script>
+      (function () {
+        const DURATION = 18.622;
+        const cosmosCanvas = document.getElementById("cosmos-canvas");
+        const tearCanvas = document.getElementById("tear-canvas");
+        const engine = new window.CosmosEngine(cosmosCanvas, tearCanvas);
+
+        const cameraRig = document.getElementById("camera-rig");
+        const paperGrain = document.getElementById("pbr-paper-grain");
+        const wornRough = document.getElementById("pbr-worn-roughness");
+        const obsidianSheen = document.getElementById("pbr-obsidian-sheen");
+
+        const AUDIO = window.MOODREEL_AUDIO || { onsets: { kick: [] }, features: { rms: [] } };
+        const MOTION = window.MOODREEL_MOTION || { fps: 15, rows: [] };
+        const kicks = (AUDIO.onsets && AUDIO.onsets.kick) || [];
+
+        // Compute deterministic beat-locked kick pulse (0..1 decaying over 220ms after each real kick)
+        function kickPulseAt(t) {
+          let best = 0;
+          for (let i = 0; i < kicks.length; i++) {
+            const dt = t - kicks[i][0];
+            if (dt >= 0 && dt < 0.24) {
+              const env = Math.exp(-dt * 14.0) * kicks[i][1];
+              if (env > best) best = env;
+            }
+          }
+          return best;
+        }
+
+        // Sample moodreel camera velocity gently so the canvas has authentic micro-breathing & drift
+        function cameraSampleAt(t) {
+          const rows = MOTION.rows || [];
+          if (!rows.length) return { dx: 0, dy: 0, s: 1, rot: 0 };
+          const idx = Math.min(rows.length - 1, Math.max(0, Math.floor(t * MOTION.fps)));
+          const r = rows[idx];
+          // Dampened subtly so framing stays centered & crisp
+          const dx = Math.max(-14, Math.min(14, r[0] * 0.018));
+          const dy = Math.max(-12, Math.min(12, r[1] * 0.018));
+          const rot = Math.max(-1.6, Math.min(1.6, r[3] * 0.035));
+          return { dx, dy, rot };
+        }
+
+        function updateProceduralAt(t) {
+          const pulse = kickPulseAt(t);
+          engine.renderAt(t, pulse);
+
+          // Stepped 12fps TextureCraft PBR tactile grain jitter (classic editorial stop-motion print feel)
+          const grainStep = Math.floor(t * 12);
+          const gx = ((grainStep * 73) % 120) - 60;
+          const gy = ((grainStep * 41) % 120) - 60;
+          paperGrain.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+          wornRough.style.transform = `translate3d(${-gx * 0.5}px, ${gy * 0.5}px, 0)`;
+
+          // Toggle subtle obsidian sheen during deep-space / eclipse acts
+          const isSpace = (t >= 1.5 && t <= 7.25) || (t >= 14.375 && t <= 16.45);
+          obsidianSheen.style.opacity = isSpace ? "0.09" : "0.0";
+          paperGrain.style.opacity = isSpace ? "0.14" : "0.34";
+
+          // Moodreel camera drift + subtle +4.8px kick-locked punch (with 1.045 overscan so 0px edge bleed!)
+          const cam = cameraSampleAt(t);
+          const shakeX = Math.sin(t * 58) * pulse * 4.8;
+          const shakeY = Math.cos(t * 47) * pulse * 3.4;
+          const scale = 1.045 + pulse * 0.014;
+          cameraRig.style.transform = `translate3d(${(cam.dx + shakeX).toFixed(2)}px, ${(
+            cam.dy + shakeY
+          ).toFixed(2)}px, 0) scale(${scale.toFixed(4)}) rotate(${cam.rot.toFixed(2)}deg)`;
+        }
+
+        // Synchronous GSAP Master Timeline
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({
+          paused: true,
+          onUpdate: function () {
+            updateProceduralAt(tl.time());
+          },
+        });
+
+        // Drive continuous time progress across exact 18.622s duration
+        const clock = { t: 0 };
+        tl.to(clock, { t: DURATION, duration: DURATION, ease: "none" }, 0);
+
+        // ==================== ACT I-A (0.00s -> 1.50s): WINE CRIMSON PAPER ====================
+        tl.set("#act1a", { opacity: 1 }, 0);
+        tl.from("#act1a-monolith", { y: -120, opacity: 0, duration: 0.42, ease: "power3.out" }, 0.02);
+        tl.from("#act1a-l1", { y: 40, opacity: 0, duration: 0.38, ease: "power3.out" }, 0.06);
+        tl.from("#act1a-l2", { y: 54, opacity: 0, scale: 0.94, duration: 0.44, ease: "expo.out" }, 0.20);
+        tl.from("#act1a-badge", { x: -30, opacity: 0, duration: 0.34, ease: "power2.out" }, 0.44);
+        tl.from("#act1a-opt", { x: -75, y: 40, opacity: 0, duration: 0.44, ease: "back.out(1.2)" }, 0.12);
+        tl.from("#act1a-soros", { x: 75, y: 40, opacity: 0, duration: 0.44, ease: "back.out(1.2)" }, 0.22);
+        tl.to("#act1a-globe", { rotation: 55, duration: 1.4, ease: "none" }, 0);
+        tl.to("#act1a-opt", { y: -14, duration: 0.56, ease: "sine.inOut" }, 0.58);
+        tl.to("#act1a-soros", { y: -10, duration: 0.46, ease: "sine.inOut" }, 0.68);
+        // Hide crimson layer cleanly right as tear canvas takes over at 1.125s
+        tl.set("#act1a", { opacity: 0 }, 1.13);
+
+        // ==================== SHOT 2 (1.125s -> 2.12s): 45° PAPER TEAR TEXT ====================
+        tl.set("#tear-canvas", { opacity: 1, visibility: "visible" }, 1.11);
+        tl.set("#tear-canvas", { opacity: 0, visibility: "hidden" }, 2.16);
+        tl.to("#act1-rift-text", { opacity: 1, duration: 0.18, ease: "power2.out" }, 1.16);
+        tl.from("#rift-l1", { y: 34, opacity: 0, duration: 0.30, ease: "power3.out" }, 1.18);
+        tl.from("#rift-l2", { scale: 0.86, opacity: 0, duration: 0.34, ease: "expo.out" }, 1.28);
+        tl.to("#act1-rift-text", { opacity: 0, scale: 1.08, duration: 0.20, ease: "power2.in" }, 1.78);
+        tl.set("#act1-rift-text", { visibility: "hidden" }, 2.00);
+
+        // ==================== ACT I-B (1.65s -> 3.45s): ZERO-G 3D COSMOS DUO ====================
+        tl.to("#act1b", { opacity: 1, duration: 0.34, ease: "power2.out" }, 1.72);
+        tl.from("#act1b-opt", { x: -110, y: 80, rotation: -12, opacity: 0, duration: 0.58, ease: "power3.out" }, 1.78);
+        tl.from("#act1b-soros", { x: 110, y: 90, rotation: 10, opacity: 0, duration: 0.58, ease: "power3.out" }, 1.84);
+        tl.from("#act1b-t1", { y: 42, opacity: 0, duration: 0.42, ease: "power3.out" }, 2.02);
+        tl.from("#act1b-t2", { y: 30, opacity: 0, duration: 0.40, ease: "power3.out" }, 2.22);
+        // Continuous zero-gravity weightless drift (starts cleanly after entrance completes)
+        tl.to("#act1b-opt", { y: -32, x: 18, rotation: 5, duration: 1.04, ease: "sine.inOut" }, 2.38);
+        tl.to("#act1b-soros", { y: -26, x: -20, rotation: -6, duration: 0.98, ease: "sine.inOut" }, 2.44);
+        tl.to("#act1b", { opacity: 0, duration: 0.22, ease: "power2.in" }, 3.28);
+
+        // ==================== ACT II (3.45s -> 7.25s): MOONLIT HORIZON & ORBITAL GLYPH ====================
+        tl.set("#act2", { opacity: 1 }, 3.45);
+        // Shot 4 (3.45s -> 5.20s): Moonlit leap + dash
+        tl.from("#act2-opt", { x: -130, y: 90, scale: 0.88, opacity: 0, duration: 0.48, ease: "expo.out" }, 3.48);
+        tl.from("#act2-soros", { x: 130, y: -70, scale: 0.88, opacity: 0, duration: 0.48, ease: "expo.out" }, 3.60);
+        tl.from("#act2-l1", { y: 36, opacity: 0, duration: 0.36, ease: "power3.out" }, 3.55);
+        tl.from("#act2-l2", { y: 48, scale: 0.92, opacity: 0, duration: 0.45, ease: "expo.out" }, 3.85);
+        tl.to("#act2-opt", { x: 34, y: -28, rotation: 4, duration: 1.02, ease: "sine.inOut" }, 3.98);
+        tl.to("#act2-soros", { x: -36, y: 18, rotation: -4, duration: 0.90, ease: "sine.inOut" }, 4.10);
+        // Transition to Shot 5 at 5.02s
+        tl.to(["#act2-opt", "#act2-soros", "#act2-s4-type"], { opacity: 0, duration: 0.24, ease: "power2.in" }, 5.02);
+
+        // Shot 5 (5.20s -> 7.25s): Orbital Peanut Emblem + "If the party WAS OVER"
+        tl.to("#act2-shot5-panel", { opacity: 1, duration: 0.34, ease: "power2.out" }, 5.20);
+        tl.from("#act2-peanut-emblem", { scale: 0.55, rotation: -18, opacity: 0, duration: 0.52, ease: "back.out(1.4)" }, 5.24);
+        tl.from("#act2-s5-l1", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 5.45);
+        tl.from("#act2-s5-l2", { y: 42, opacity: 0, scale: 0.92, duration: 0.45, ease: "expo.out" }, 5.74);
+        tl.to("#act2-ring", { rotation: 65, scale: 1.07, duration: 2.0, ease: "none" }, 5.20);
+        tl.to("#act2-peanut-emblem", { y: -12, rotation: 8, duration: 1.4, ease: "sine.inOut" }, 5.80);
+        tl.to("#act2", { opacity: 0, duration: 0.2, ease: "power2.in" }, 7.08);
+
+        // ==================== ACT III (7.25s -> 10.54s): EDITORIAL ZINE SPLIT ====================
+        tl.set("#act3", { opacity: 1 }, 7.25);
+        tl.from("#act3-col", { x: -490, duration: 0.42, ease: "expo.out" }, 7.25);
+        tl.from("#act3-frame-opt", { y: 90, opacity: 0, rotation: -3, duration: 0.48, ease: "expo.out" }, 7.32);
+        tl.from("#act3-s1-1", { x: 48, opacity: 0, duration: 0.36, ease: "power3.out" }, 7.42);
+        tl.from("#act3-s1-2", { x: 64, opacity: 0, duration: 0.42, ease: "expo.out" }, 7.56);
+        tl.from("#act3-s1-3", { x: 48, opacity: 0, duration: 0.36, ease: "power3.out" }, 7.72);
+        tl.from("#act3-excerpt", { y: 20, opacity: 0, duration: 0.4, ease: "power2.out" }, 7.88);
+        tl.to("#act3-opt-img", { y: -14, scale: 1.03, duration: 1.0, ease: "sine.inOut" }, 7.45);
+
+        // Spread 2 flip on 8.626s kick: Soros Tailored Editorial Noir + "NO TIME / FOR / GOODBYES"
+        tl.to("#act3-spread1", { x: -120, opacity: 0, duration: 0.24, ease: "power2.in" }, 8.46);
+        tl.to("#act3-spread2", { opacity: 1, duration: 0.16 }, 8.60);
+        tl.from("#act3-soros-img", { x: 140, opacity: 0, duration: 0.44, ease: "expo.out" }, 8.62);
+        tl.from("#act3-b1", { x: -90, opacity: 0, duration: 0.32, ease: "expo.out" }, 8.64);
+        tl.from("#act3-b2", { x: -70, opacity: 0, duration: 0.28, ease: "expo.out" }, 9.16);
+        tl.from("#act3-b3", { x: -110, opacity: 0, duration: 0.36, ease: "expo.out" }, 9.74);
+        tl.to("#act3-soros-img", { y: -18, scale: 1.025, duration: 1.4, ease: "sine.inOut" }, 9.08);
+        tl.to("#act3", { opacity: 0, duration: 0.18, ease: "power2.in" }, 10.38);
+
+        // ==================== ACT IV (10.54s -> 14.38s): POSTAGE STAMP & PARTY OVER EARTH ====================
+        tl.set("#act4", { opacity: 1 }, 10.54);
+        tl.fromTo(
+          "#act4-stamp-card",
+          { scale: 0.72, rotation: -12, opacity: 0 },
+          { scale: 1, rotation: -3.5, opacity: 1, duration: 0.44, ease: "back.out(1.4)" },
+          10.56
+        );
+        tl.from("#act4-cap1", { y: 30, opacity: 0, duration: 0.34, ease: "power3.out" }, 10.82);
+        tl.from("#act4-cap2", { y: 40, opacity: 0, duration: 0.42, ease: "expo.out" }, 11.05);
+        tl.to("#act4-stamp-card", { rotation: 2.5, y: -12, duration: 0.96, ease: "sine.inOut" }, 11.02);
+        tl.to("#act4-stamp-stage", { opacity: 0, scale: 0.92, duration: 0.22, ease: "power2.in" }, 11.88);
+
+        // Shot 9 (12.04s -> 14.375s): "AND DIE WITH A SMILE" Duotone Party Split
+        tl.to("#act4-party-stage", { opacity: 1, duration: 0.16 }, 12.04);
+        tl.from("#act4-wedge", { y: -260, duration: 0.42, ease: "expo.out" }, 12.04);
+        tl.from("#act4-p1", { scale: 0.82, opacity: 0, duration: 0.38, ease: "expo.out" }, 12.16);
+        tl.from("#act4-p2", { y: 30, opacity: 0, duration: 0.38, ease: "power3.out" }, 12.56);
+        tl.from("#act4-opt-party-img", { x: -130, y: 60, opacity: 0, duration: 0.42, ease: "back.out(1.2)" }, 12.58);
+        tl.from("#act4-soros-skate-img", { x: 150, y: 80, rotation: 10, opacity: 0, duration: 0.46, ease: "back.out(1.2)" }, 13.14);
+        tl.to("#act4-opt-party-img", { y: -18, rotation: -2, duration: 1.2, ease: "sine.inOut" }, 13.02);
+        tl.to("#act4-soros-skate-img", { y: -24, x: -20, rotation: -4, duration: 0.68, ease: "sine.inOut" }, 13.62);
+        tl.to("#act4", { opacity: 0, duration: 0.16, ease: "power2.in" }, 14.24);
+
+        // ==================== ACT V (14.38s -> 18.622s): SOLAR ECLIPSE & FINALE ====================
+        tl.set("#act5", { opacity: 1 }, 14.38);
+        tl.from("#act5-e1", { y: -28, opacity: 0, duration: 0.42, ease: "power3.out" }, 14.45);
+        tl.from("#act5-e2", { scale: 0.88, opacity: 0, duration: 0.52, ease: "expo.out" }, 14.78);
+        tl.from("#act5-opt-finale-img", { x: -120, opacity: 0, duration: 0.48, ease: "expo.out" }, 14.62);
+        tl.from("#act5-soros-finale-img", { x: 120, opacity: 0, duration: 0.48, ease: "expo.out" }, 14.68);
+        tl.to("#act5-opt-finale-img", { y: -16, x: 14, duration: 1.25, ease: "sine.inOut" }, 15.14);
+        tl.to("#act5-soros-finale-img", { y: -16, x: -14, duration: 1.2, ease: "sine.inOut" }, 15.18);
+
+        // Final Crimson Veil Brand Lockup (16.40s -> 18.622s)
+        tl.to("#act5-outro-stage", { opacity: 1, duration: 0.50, ease: "power2.inOut" }, 16.32);
+        tl.from("#outro-peanut", { scale: 0.68, opacity: 0, duration: 0.45, ease: "back.out(1.4)" }, 16.48);
+        tl.from("#outro-wordmark", { y: 30, opacity: 0, duration: 0.48, ease: "expo.out" }, 16.56);
+        tl.from("#outro-tag", { y: 18, opacity: 0, duration: 0.40, ease: "power2.out" }, 16.76);
+        tl.from("#outro-url", { opacity: 0, duration: 0.34, ease: "power2.out" }, 16.92);
+        // Continuous slow float until smooth master fade-out (17.70s -> 18.60s)
+        tl.to("#outro-ring", { rotation: 36, scale: 1.06, duration: 2.25, ease: "none" }, 16.35);
+        tl.to("#outro-wordmark", { scale: 1.03, duration: 2.0, ease: "sine.inOut" }, 16.56);
+        tl.to("#global-fade", { opacity: 1, duration: 0.90, ease: "power2.inOut" }, 17.70);
+
+        // Render t=0 synchronously
+        updateProceduralAt(0);
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

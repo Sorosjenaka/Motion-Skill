@@ -1,0 +1,107 @@
+[
+  {
+    "id": "vo_01",
+    "start": 0.15,
+    "end": 3.065,
+    "slot_end": 3.1,
+    "text": "I have thousands of validator alerts on Ethereum telling me to catch up,"
+  },
+  {
+    "id": "vo_02",
+    "start": 3.2,
+    "end": 4.535,
+    "slot_end": 4.56,
+    "text": "and most of them will never land first."
+  },
+  {
+    "id": "vo_03",
+    "start": 4.68,
+    "end": 6.027,
+    "slot_end": 6.28,
+    "text": "Not because the code is bad,"
+  },
+  {
+    "id": "vo_04",
+    "start": 6.38,
+    "end": 8.031,
+    "slot_end": 7.96,
+    "text": "but because gossip never moves fast enough."
+  },
+  {
+    "id": "vo_05",
+    "start": 8.12,
+    "end": 11.386,
+    "slot_end": 11.42,
+    "text": "And I know exactly where those milliseconds went. It's here, waiting on hops."
+  },
+  {
+    "id": "vo_06",
+    "start": 11.58,
+    "end": 13.342,
+    "slot_end": 13.38,
+    "text": "Chasing blocks, and missing slots."
+  },
+  {
+    "id": "vo_07",
+    "start": 13.54,
+    "end": 16.061,
+    "slot_end": 16.1,
+    "text": "By the time my node wakes up, that block is already gone."
+  },
+  {
+    "id": "vo_08",
+    "start": 16.26,
+    "end": 18.56,
+    "slot_end": 18.74,
+    "text": "And the slot for that proposal was missed yesterday."
+  },
+  {
+    "id": "vo_09",
+    "start": 18.92,
+    "end": 20.982,
+    "slot_end": 21.02,
+    "text": "Somewhere in there, I stopped being a builder,"
+  },
+  {
+    "id": "vo_10",
+    "start": 21.16,
+    "end": 22.776,
+    "slot_end": 22.86,
+    "text": "and I just let latency consume me."
+  },
+  {
+    "id": "vo_11",
+    "start": 23.02,
+    "end": 24.306,
+    "slot_end": 24.66,
+    "text": "So I threw my old node away."
+  },
+  {
+    "id": "vo_12",
+    "start": 24.84,
+    "end": 29.215,
+    "slot_end": 29.18,
+    "text": "And that's where Optimum mump2p came in. Plug in once, and let MIT coding accelerate your mesh."
+  },
+  {
+    "id": "vo_13",
+    "start": 29.36,
+    "end": 32.641,
+    "slot_end": 32.68,
+    "text": "It encodes shards, accelerates blocks, scales Ethereum."
+  },
+  {
+    "id": "vo_14",
+    "start": 32.88,
+    "end": 36.342,
+    "slot_end": 36.38,
+    "text": "Turns out Ethereum never had a speed problem. It just didn't have Optimum."
+  },
+  {
+    "id": "vo_15",
+    "start": 36.68,
+    "end": 40.915,
+    "slot_end": 40.95,
+    "text": "Now it's live across Mainnet. Visit getoptimum dot X-Y-Z to accelerate."
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "video_audit": {
+    "video": "C:\\Users\\FATHUR\\Downloads\\Video Experiment\\Optimum_OlafUI_V2_PhonkGlass_1080p60_MASTER.mp4",
+    "resolution": "1920x1080",
+    "fps": 60.0,
+    "total_frames": 1140,
+    "duration_sec": 19.0,
+    "black_frames": [],
+    "frozen_runs": [],
+    "contact_sheets": [
+      "C:\\Users\\FATHUR\\.gemini\\antigravity\\brain\\7667d393-052e-4077-b876-19772f6b417f\\scratch\\optimum_olaf_phonk_glass\\qc_v2_beatcalibrated\\qc_sheet_01.jpg",
+      "C:\\Users\\FATHUR\\.gemini\\antigravity\\brain\\7667d393-052e-4077-b876-19772f6b417f\\scratch\\optimum_olaf_phonk_glass\\qc_v2_beatcalibrated\\qc_sheet_02.jpg",
+      "C:\\Users\\FATHUR\\.gemini\\antigravity\\brain\\7667d393-052e-4077-b876-19772f6b417f\\scratch\\optimum_olaf_phonk_glass\\qc_v2_beatcalibrated\\qc_sheet_03.jpg",
+      "C:\\Users\\FATHUR\\.gemini\\antigravity\\brain\\7667d393-052e-4077-b876-19772f6b417f\\scratch\\optimum_olaf_phonk_glass\\qc_v2_beatcalibrated\\qc_sheet_04.jpg",
+      "C:\\Users\\FATHUR\\.gemini\\antigravity\\brain\\7667d393-052e-4077-b876-19772f6b417f\\scratch\\optimum_olaf_phonk_glass\\qc_v2_beatcalibrated\\qc_sheet_05.jpg"
+    ]
+  }
+}
